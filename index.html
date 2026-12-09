@@ -142,12 +142,6 @@ a.social-brand.social-tiktok .embedded-social-icon { filter:none !important; }
                 <div class="hero-cta">
                     <h2>With You Every Step</h2>
                     <p>Your Trusted Travel Partner in the UAE</p>
-                    <div class="cta-buttons">
-                        <a href="https://wa.me/971562168857" class="btn btn-whatsapp btn-lg" target="_blank">
-                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-                        </a>
-                        <a href="#contact" class="btn btn-primary btn-lg">Get Your Offer</a>
-                    </div>
                 </div>
             </div>
         </div>
@@ -156,7 +150,25 @@ a.social-brand.social-tiktok .embedded-social-icon { filter:none !important; }
     <!-- Stats Section -->
     <section class="stats-section">
         <div class="container">
+            <style>
+                .stats-section { padding: 30px 0; }
+                .stats-section .stats-grid { gap: 16px; }
+                .stats-section .stat-item { padding: 8px; }
+                .stats-section .stat-icon { font-size: 30px; margin-bottom: 8px; }
+                .stats-section .stat-number { font-size: 38px; margin-bottom: 6px; }
+                .stats-section .stat-label { font-size: 14px; }
+                @media (min-width: 1025px) { .stats-section .stats-grid { grid-template-columns: repeat(5, 1fr); } }
+                @media (max-width: 1024px) { .stats-section .stat-item:last-child { grid-column: 1 / -1; } }
+                @media (max-width: 480px) { .stats-section .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .stats-section .stat-number { font-size: 32px; } .stats-section .stat-label { font-size: 12px; } }
+            </style>
             <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-number" data-count="7">7+</div>
+                    <div class="stat-label">Years of Experience</div>
+                </div>
                 <div class="stat-item">
                     <div class="stat-icon">
                         <i class="fas fa-users"></i>
@@ -207,6 +219,18 @@ a.social-brand.social-tiktok .embedded-social-icon { filter:none !important; }
                         <h3>Salalah Tour for Filipinos</h3>
                         <p>An exclusive small-group Salalah adventure by Toyota Hiace from Dubai &amp; Al Ain, with a maximum of 12 travelers per group.</p>
                         <a href="/Tours/salalah-filipino/" class="btn btn-primary">
+                            View Tour <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="tour-card" data-tour="salalah">
+                    <a href="/Tours/salalah" class="tour-image" aria-label="Salalah" style="display:block;text-decoration:none;color:inherit">
+                        <img src="/Tours/salalah/assets/hero-september/01-1920.webp" alt="Salalah" loading="lazy">
+                    </a>
+                    <div class="tour-content">
+                        <h3><a href="/Tours/salalah" style="color:inherit;text-decoration:none">Salalah</a></h3>
+                        <p>Discover Salalah's green mountains, waterfalls and beaches on a comfortable luxury bus tour from the UAE, with hotel stay and a full sightseeing itinerary.</p>
+                        <a href="/Tours/salalah/" class="btn btn-primary">
                             View Tour <i class="fas fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </div>
