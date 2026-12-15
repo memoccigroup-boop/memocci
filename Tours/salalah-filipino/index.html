@@ -508,6 +508,53 @@ details[open] summary::after{content:'–'}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.hero-slide,.mt-card img,.dg-tile img,.why-card{transition:none}.reveal{opacity:1;transform:none;transition:none}.gx-track,.place-carousel-track{scroll-behavior:auto}}
 </style>
+<!-- Google Ads — Salalah WhatsApp click measurement (privacy-aware) -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function(){
+    var choice = '';
+    try { choice = localStorage.getItem('sm-salalah-measurement-v1') || ''; } catch(e) {}
+    var allowed = choice === 'allow';
+    gtag('consent','default',{
+      ad_storage:allowed?'granted':'denied',
+      analytics_storage:'denied',
+      ad_user_data:allowed?'granted':'denied',
+      ad_personalization:'denied'
+    });
+    gtag('set','ads_data_redaction',true);
+    gtag('set','allow_ad_personalization_signals',false);
+    gtag('js',new Date());
+    gtag('config','AW-18144520407',{allow_enhanced_conversions:false});
+    window.smSalalahMeasurementChoice=choice;
+    window.smSalalahSetMeasurement=function(value){
+      var allow=value==='allow';
+      window.smSalalahMeasurementChoice=value;
+      try { localStorage.setItem('sm-salalah-measurement-v1',value); } catch(e) {}
+      gtag('consent','update',{
+        ad_storage:allow?'granted':'denied',
+        analytics_storage:'denied',
+        ad_user_data:allow?'granted':'denied',
+        ad_personalization:'denied'
+      });
+    };
+    window.smSalalahTrackWhatsApp=function(){
+      // No form fields, names, phone numbers, email addresses or WhatsApp URLs are sent.
+      try { gtag('event','conversion',{send_to:'AW-18144520407/zTgACITk2MwdENfR_ctD'}); } catch(e) {}
+    };
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18144520407"></script>
+<style>
+  #sm-measurement-notice[hidden]{display:none!important}
+  #sm-measurement-notice{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:60;padding:12px 16px;border:1px solid #dce6ef;border-radius:12px;background:#fff;color:#09283f;box-shadow:0 4px 20px #09283f2b;font:13px/1.45 Arial,sans-serif}
+  #sm-measurement-notice p{margin:0 0 8px}
+  #sm-measurement-notice a{color:#064fae;text-decoration:underline}
+  #sm-measurement-notice .sm-measurement-actions{display:flex;gap:8px;flex-wrap:wrap}
+  #sm-measurement-notice button{font:600 13px Arial,sans-serif;padding:8px 12px;border:1px solid #064fae;border-radius:7px;background:#fff;color:#064fae;cursor:pointer}
+  #sm-measurement-notice button[data-choice="allow"]{background:#064fae;color:#fff}
+  #sm-measurement-settings{font:inherit;color:inherit;border:0;background:none;text-decoration:underline;cursor:pointer;padding:0}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -878,7 +925,7 @@ Website: <a href="https://www.skymundo.ae">www.skymundo.ae</a> • Social Media:
 </section>
 </main>
 
-<footer class="footer"><div class="container footer-inner"><span>© 2026 Skymundo Tourism L.L.C. All rights reserved. • With You Every Step</span><a href="#top" id="backToTop">Back to top ↑</a></div></footer>
+<footer class="footer"><div class="container footer-inner"><span>© 2026 Skymundo Tourism L.L.C. All rights reserved. • With You Every Step</span><button type="button" id="sm-measurement-settings">Advertising preferences</button><a href="#top" id="backToTop">Back to top ↑</a></div></footer>
 
 <!-- Floating contact buttons -->
 <div aria-label="Quick contact" class="floating">
@@ -1042,6 +1089,7 @@ Website: <a href="https://www.skymundo.ae">www.skymundo.ae</a> • Social Media:
     lines.push("","Sent from skymundo.ae/Tours/salalah-filipino/");
     status.textContent='Opening WhatsApp with your inquiry… just tap Send. Salamat, Kabayan!';
     var url='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));
+    window.smSalalahTrackWhatsApp();
     var w=window.open(url,'_blank','noopener');
     if(!w)window.location.href=url;
   });
@@ -1088,6 +1136,38 @@ Website: <a href="https://www.skymundo.ae">www.skymundo.ae</a> • Social Media:
     if(dialog.open||typeof dialog.showModal!=='function')return;
     pf=document.activeElement;po=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';
   });
+})();
+</script>
+<!-- Advertising measurement preferences; booking remains available under either choice. -->
+<div id="sm-measurement-notice" role="region" aria-label="Advertising measurement preferences" hidden>
+  <p><strong>Advertising measurement</strong> — Allow Google Ads to measure interactions with this page? Your booking will work either way. <a href="/privacy-policy/">Privacy Policy</a></p>
+  <div class="sm-measurement-actions">
+    <button type="button" data-choice="allow">Allow measurement</button>
+    <button type="button" data-choice="decline">Decline</button>
+  </div>
+</div>
+<script>
+(function(){
+  var notice=document.getElementById('sm-measurement-notice');
+  var settings=document.getElementById('sm-measurement-settings');
+  notice.hidden=!!window.smSalalahMeasurementChoice;
+  notice.querySelectorAll('[data-choice]').forEach(function(button){
+    button.addEventListener('click',function(){
+      window.smSalalahSetMeasurement(button.getAttribute('data-choice'));
+      notice.hidden=true;
+    });
+  });
+  settings.addEventListener('click',function(){notice.hidden=!notice.hidden;});
+  document.addEventListener('click',function(event){
+    var target=event.target;
+    var link=target&&target.closest?target.closest('a[href]'):null;
+    if(!link)return;
+    var url;
+    try { url=new URL(link.href,window.location.href); } catch(e) {return;}
+    if(url.protocol==='https:'&&url.hostname==='wa.me'&&url.pathname.replace(/\/$/,'')==='/971562168857'){
+      window.smSalalahTrackWhatsApp();
+    }
+  },true);
 })();
 </script>
 </body>
