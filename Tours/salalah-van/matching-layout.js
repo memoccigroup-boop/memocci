@@ -1,3 +1,21 @@
+/* Load shared measurement on this legacy static page without modifying its form. */
+(function () {
+  if (!document.getElementById('sm-measurement-settings')) {
+    var footer = document.querySelector('footer .footer-inner');
+    if (footer) {
+      var links = document.createElement('div');
+      links.className = 'sm-footer-privacy';
+      links.innerHTML = '<a href="/privacy-policy/">Privacy Policy</a><span aria-hidden="true">·</span><button type="button" id="sm-measurement-settings">Cookie Settings</button>';
+      footer.insertBefore(links, document.getElementById('backToTop') || null);
+    }
+  }
+  if (!window.smSiteTrack && !document.querySelector('script[src*="/site-measurement.js"]')) {
+    var script = document.createElement('script');
+    script.src = '/site-measurement.js?v=20261215';
+    script.async = false;
+    document.head.appendChild(script);
+  }
+})();
 (() => {
 'use strict';
 const photos=window.VAN_PHOTOS;
@@ -30,6 +48,7 @@ form.addEventListener('submit',e=>{
  let msg='Hello Skymundo Tourism! I am interested in the Salalah Small Group Joining Tour — Toyota Hiace — Exclusive for Filipinos.\n\nName: '+value('fullName')+'\nWhatsApp number: '+value('phone')+'\nNumber of travellers: '+value('adults')+'\nPreferred travel date: '+value('travelDate')+'\nPickup location: '+value('pickup')+'\nPackage price: AED 1,495 per person (triple sharing)\n\nPlease confirm availability and booking details. Thank you!';
  const params=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{if(params.has(k))msg+='\n'+k+': '+params.get(k).slice(0,200);});
  document.getElementById('formStatus').textContent=document.documentElement.lang==='ar'?'يفتح الطلب في واتساب. اضغط إرسال لإرساله إلى فريقنا.':'Opening your enquiry in WhatsApp. Tap Send to deliver it to our team.';
+ if (window.smSiteTrack) window.smSiteTrack.whatsapp();
  window.open('https://wa.me/971562168857?text='+encodeURIComponent(msg),'_blank','noopener');
 });
 })();
@@ -276,6 +295,7 @@ form.addEventListener('submit',e=>{
           if (!response.ok || !(result.success === true || result.success === 'true') ||
               /activat|confirm.*email|verif|invalid access key/i.test(result.message || '')) throw new Error('Request not confirmed');
           status.textContent = 'Thank you! Your callback request has been submitted. Our team will call you during working hours: Monday–Saturday, 9 AM–8 PM (UAE time).';
+          if (window.smSiteTrack) window.smSiteTrack.callback();
           button.textContent = 'Request submitted';
           form.querySelectorAll('input:not([type="hidden"]), select').forEach(field => { field.disabled = true; });
         } catch (_) {

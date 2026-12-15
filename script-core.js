@@ -202,6 +202,7 @@ function initContactForm() {
                 `Please send me the best offer. Thank you!`;
 
             // Open WhatsApp
+            if (window.smSiteTrack) window.smSiteTrack.whatsapp();
             window.open(`https://wa.me/971562168857?text=${message}`, '_blank');
 
             // Reset form

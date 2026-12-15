@@ -357,6 +357,7 @@ html[lang="ar"] .hero-fact:last-child{border-inline-end:0}
 .reminder-close{position:absolute;inset-inline-end:6px;top:6px;width:36px;height:36px;border:0;background:transparent;color:#123047;font-size:26px;cursor:pointer}
 @media(max-width:600px){.national-offer{padding:7px 14px 7px 10px;gap:8px}.offer-flag{font-size:22px}.offer-kicker{font-size:11px}.booking-reminder{inset-inline-start:12px;bottom:12px;padding:16px}.booking-reminder strong{font-size:16px}.booking-reminder p{font-size:13px}.departure-groups>div{padding:18px}}
 </style>
+<script src="/site-measurement.js?v=20261215"></script>
 </head>
 <body>
 <header class="site-header" id="top">
@@ -519,7 +520,7 @@ html[lang="ar"] .hero-fact:last-child{border-inline-end:0}
 </div>
 </section>
 </main>
-<footer class="footer"><div class="container footer-inner"><span>© 2026 Skymundo Tourism L.L.C. All rights reserved.</span><a aria-label="Return to the top of the home page" href="#top" id="backToTop">Back to top ↑</a></div></footer>
+<footer class="footer"><div class="container footer-inner"><span>© 2026 Skymundo Tourism L.L.C. All rights reserved.</span><div class="sm-footer-privacy"><a href="/privacy-policy/">Privacy Policy</a><span aria-hidden="true">·</span><button type="button" id="sm-measurement-settings">Cookie Settings</button></div><a aria-label="Return to the top of the home page" href="#top" id="backToTop">Back to top ↑</a></div></footer>
 <div aria-label="Quick contact" class="floating">
 <a aria-label="Call Skymundo" class="float-button float-call" href="tel:+971562168857"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.7 21 3 13.3 3 3.7c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1z"></path></svg></a>
 <a aria-label="WhatsApp Skymundo" class="float-button float-wa" href="https://wa.me/971562168857?text=Hello%20Skymundo%2C%20I%20am%20interested%20in%20the%20Salalah%20Tour%20package." rel="noopener" target="_blank"><svg aria-hidden="true" viewbox="0 0 32 32"><path d="M19.1 17.3c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2s-.8.9-1 1.1c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.5-1.9-1.7-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 3 0 1.8 1.3 3.5 1.5 3.7.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"></path><path d="M16 3A13 13 0 0 0 4.8 22.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2.1 0-4.1-.6-5.8-1.7l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"></path></svg></a>
@@ -560,6 +561,7 @@ html[lang="ar"] .hero-fact:last-child{border-inline-end:0}
         label("Preferred Travel Date: ","تاريخ السفر المفضل: ") + value('travelDate')
       ].join('\n');
       formStatus.textContent = 'Opening WhatsApp with your completed request…';
+      if (window.smSiteTrack) window.smSiteTrack.whatsapp();
       window.open('https://wa.me/971562168857?text=' + encodeURIComponent(message), '_blank', 'noopener');
     });
   </script>
@@ -884,6 +886,7 @@ html[lang="ar"] .hero-fact:last-child{border-inline-end:0}
           if (!response.ok || !(result.success === true || result.success === 'true') ||
               /activat|confirm.*email|verif|invalid access key/i.test(result.message || '')) throw new Error('Request not confirmed');
           status.textContent = 'Thank you! Your callback request has been submitted. Our team will call you during working hours: Monday–Saturday, 9 AM–8 PM (UAE time).';
+          if (window.smSiteTrack) window.smSiteTrack.callback();
           button.textContent = 'Request submitted';
           form.querySelectorAll('input:not([type="hidden"]), select').forEach(field => { field.disabled = true; });
         } catch (_) {
